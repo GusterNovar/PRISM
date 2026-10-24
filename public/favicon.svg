@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>PRISM — triangular prism</title>
+  <rect width="64" height="64" rx="12" fill="#101116"/>
+  <!-- Orthographic projection of the app prism: six vertices, nine edges, five faces. -->
+  <g id="prism-symbol" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23.917 17.561 7 48.391 40.834 52.604Z" fill="#b9a0fa" fill-opacity=".08" stroke="none"/>
+    <path d="M23.917 17.561 40.083 11.396 57 46.439 40.834 52.604Z" fill="#91dce8" fill-opacity=".06" stroke="none"/>
+    <path d="M40.083 11.396 23.166 42.226 57 46.439M23.166 42.226 7 48.391" fill="none" stroke="#b9a0fa" stroke-width="1.6" stroke-opacity=".45" stroke-dasharray="2.5 2.5"/>
+    <path d="M23.917 17.561 7 48.391 40.834 52.604ZM23.917 17.561 40.083 11.396 57 46.439 40.834 52.604" fill="none" stroke="#ded4ff" stroke-width="1.8"/>
+  </g>
+</svg>
