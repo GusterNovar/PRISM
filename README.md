@@ -1,6 +1,6 @@
 # PRISM
 
-[Jinren Gu’s personal website](https://gusternovar.github.io/PRISM/)
+[Jinren Gu’s personal website](https://gusternovar.github.io/PRISM/?v=4179463)
 
 以透明三棱镜为主题的英文个人主页，使用 Vite、原生 JavaScript 和 Three.js 构建。拖动棱镜查看光路变化，点击五个面的标签浏览教育经历、项目、研究、荣誉和实习经历。
 
