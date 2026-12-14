@@ -1,27 +1,71 @@
-// Replace these placeholders with your own content. Missing links stay disabled.
+const contestResults = 'https://www.mcm.edu.cn/upload_cn/node/733/4rFKQqyT96ee1e63dd8d2408e56df8b2ec172125.pdf';
+
 export const profile = {
   name: 'Jinren Gu',
   preferredName: 'Guster',
-  nativeName: '顾近仁',
   portrait: { src: '', alt: 'Portrait of Jinren Gu' },
   intro: ['Introduce your field of work and the', 'questions you want to explore.'],
   about: 'A space for your background, the fields you care about, and the way you approach your work.',
   links: { github: 'https://github.com/GusterNovar', scholar: '', email: 'jrgu23@m.fudan.edu.cn', resume: '' },
+  news: [
+    { month: '2026-12', title: 'EGM PropTrader · Third Place (Team)', text: 'My team placed third in the finals of the EGM simulated trading competition on December 11.', url: 'https://www.moneyweekly.com.cn/egm/index.aspx', label: 'Official competition details' },
+    { month: '2026-11', title: 'EGM PropTrader · Top 20 Finalist', text: 'I qualified for the finals as one of 20 individual competitors after the preliminary round of the EGM simulated trading competition.', url: 'https://www.cet.com.cn/cms/show-10678114.html', label: 'Read the preliminary round recap' },
+    { month: '2026-10', title: 'hashcat Large-ZIP Streaming · Merged Upstream', text: 'A limitation in CRUX, my ZIP recovery tool, led me to build a streaming verification mode for large ZIP archives.', url: 'https://github.com/hashcat/hashcat/pull/5017', label: 'Read PR #5017' },
+    { month: '2026-10', title: 'hashcat PKZIP Verification · 34.41% Median Throughput Gain', text: 'My single-worker scheduling patch reduced thread overhead and was merged into hashcat. The gain was measured on the fixed-Huffman PKZIP benchmark.', url: 'https://github.com/hashcat/hashcat/pull/5025', label: 'Read PR #5025' },
+    { month: '2026-09', title: 'Jane Street Guts++ Shanghai · First Place (Team)', text: 'Guts++ is a fast-paced team competition in math and puzzles.' },
+    { month: '2026-09', title: 'Fudan University Outstanding Undergraduate Scholarship · Second Prize' },
+    { month: '2025-12', title: 'Fudan University Programming Contest · Third Prize' },
+    { month: '2025-11', title: 'SportsMate · First Prize', text: 'SportsMate was our entry at Fudan’s AI + Sports Innovation Camp. I built the algorithm for matching sports partners, including user features, matching factors, and compatibility scoring.', url: 'https://news.fudan.edu.cn/2025/1119/c5a147409/page.htm', label: 'Fudan camp recap' },
+    { month: '2025-08', title: 'Shanghai Regional Electronic Design Contest · Problem E Entry', text: 'I competed with a team from Fudan University.', url: 'https://nuedc-sh.sjtu.edu.cn/post_detail.php?id=45', label: 'Regional evaluation schedule' },
+    { month: '2025-05', title: 'Fudan University Electronic Design Contest · First Prize' },
+    { month: '2025-05', title: 'Denghui Undergraduate Research · Compared Biosignal Classifiers', text: 'I compared spiking and convolutional neural networks for biosignal classification and experimented with mapping spiking-network weights to memristor hardware.' },
+    { month: '2024-09', title: 'Fudan University Outstanding Undergraduate Scholarship · Second Prize' },
+    { month: '2023-09', title: 'Hehechang Freshman Scholarship · Recipient', text: 'Awarded by Tengfei College at Fudan University.' },
+  ],
+  education: [
+    {
+      school: 'Fudan University', icon: 'fudan.png', period: 'Sep 2023 – Present',
+      program: 'Electronic Information Science and Technology · Photon Program',
+      distinction: 'GPA 3.93 / 4.00 · Major rank 3 / 20',
+      courses: ['Machine Learning', 'Algorithms and Data Structures', 'Computer Architecture', 'Probability and Statistics'],
+      url: 'https://fit.fudan.edu.cn/Data/View/5805', label: 'Photon Program',
+    },
+    { school: 'Summer School at Oriel College, Oxford', icon: 'oriel.png', period: 'Aug 2025', program: 'AI: Algorithms & Foundations of Decision Making', distinction: 'Grade A+', summerSchool: true },
+    { school: 'Suzhou High School of Jiangsu Province', icon: 'suzhou-high.png', period: 'Sep 2020 – Jun 2023' },
+  ],
+  internship: {
+    company: 'SenseTime', icon: 'sensetime.png', role: 'Algorithm Intern', period: 'Dec 2025 – Feb 2026',
+    summary: 'Worked on multi-camera basketball analytics. My work focused on turning reconstructed player trajectories into movement reports through quality checks, filtering, and metric calculation. I also supported on-site testing and delivery.',
+  },
   projects: [
-    { title: 'Project title 01', description: 'One sentence about what you built.', category: 'Project / Repository', visual: 'orbit', details: 'Describe the project, your role, and your main contributions here.', tags: ['Technology', 'Project area'], demo: '', source: '' },
-    { title: 'Project title 02', description: 'One sentence about what you built.', category: 'Project / Repository', visual: 'terrain', details: 'Describe the problem, your approach, and the outcome here.', tags: ['Technology', 'Project area'], demo: '', source: '' },
+    {
+      id: 'hashcat', title: 'hashcat · PKZIP Streaming & Performance', detailTitle: 'PKZIP streaming & performance', period: 'Oct 2026',
+      description: "World's fastest and most advanced password recovery utility",
+      descriptionSecondary: 'Open source password recovery accelerator across GPUs and CPUs',
+      role: 'Open-source contributor', status: '2 PRs merged', source: 'https://github.com/hashcat/hashcat',
+    },
+    {
+      id: 'basketball', title: 'Multi-Camera Basketball Analytics', role: 'SenseTime · Algorithm Intern', period: 'Dec 2025 – Feb 2026',
+      description: 'Reconstructed 3D player trajectories from four synchronized camera views to generate automated movement reports.',
+      descriptionSecondary: 'Multi-view vision · Kalman trajectory filtering · Eight player profiles',
+    },
+    {
+      id: 'production-decisions', title: 'Production Decisions Under Uncertain Defect Rates', role: 'CUMCM 2024 · Problem B · Team Project',
+      description: 'Modeled when an electronics manufacturer should inspect parts, disassemble defective products, or accept the risk of returns.',
+      descriptionSecondary: 'Multi-TOPSIS · National Second Prize · Shanghai First Prize',
+      team: 'Jinren Gu, Junjie Dai, Fanyue Meng',
+      links: [
+        { url: 'https://dxs.moe.gov.cn/zx/a/hd_sxjm_sxjmstjp_2024sxjmstjp/241127/1980968.shtml', label: 'Official Problem B review' },
+        { url: contestResults, label: 'National competition results' },
+      ],
+    },
   ],
-  research: [
-    { title: 'Publication title', summary: 'A brief description of the research question and contribution.', authors: 'Authors', venue: 'Conference or journal', year: 'Year', paper: '', code: '' },
-    { title: 'Publication title', summary: 'A brief description of the research question and contribution.', authors: 'Authors', venue: 'Conference or journal', year: 'Year', paper: '', code: '' },
-  ],
+  research: [],
   awards: [
-    { title: 'Award title', description: 'Award description · Issuing organization', year: 'Year' },
-    { title: 'Award title', description: 'Award description · Issuing organization', year: 'Year' },
-  ],
-  lab: [
-    { title: 'Experiment title', description: 'A small idea you are currently exploring.', status: 'Exploring', url: '' },
-    { title: 'Experiment title', description: 'A small idea you are currently exploring.', status: 'Exploring', url: '' },
+    { month: '2025-09', title: 'National Scholarship' },
+    { month: '2025-07', title: '27th East China Cup Mathematical Modeling Invitational', distinction: 'First Prize', url: 'https://m.saikr.com/contest/notice_detail/32158', label: 'Award announcement' },
+    { month: '2024-12', title: '16th Chinese Mathematics Competition', distinction: 'First Prize, Shanghai Division, Non-Mathematics Category A', url: 'https://cdn.zizzs.com/1733966463851%E4%B8%8A%E6%B5%B7%E8%B5%9B%E5%8C%BA%E7%AC%AC%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.pdf', label: 'Shanghai Division results' },
+    { month: '2024-11', title: '2024 China Undergraduate Mathematical Contest in Modeling', distinction: 'National Second Prize · Shanghai First Prize', project: 'production-decisions', url: contestResults, label: 'National competition results' },
   ],
   interests: { music: 'To be added', sport: 'To be added' },
 };

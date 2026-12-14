@@ -1,0 +1,13 @@
+hashcat-icon.png
+Official hashcat icon, downloaded from https://hashcat.net/s/i/hashcat-icon.png
+Project: https://hashcat.net/hashcat/ and https://github.com/hashcat/hashcat
+Used to identify the upstream project in a personal contribution case study.
+
+institutions/fudan.png
+Fudan University seal from https://www.fudan.edu.cn/2019/0505/c830a96310/page.htm
+institutions/oriel.png
+Oriel College crest from https://www.oriel.ox.ac.uk/wp-content/uploads/2025/11/cropped-Oriel-site-favicon-3-192x192.png
+institutions/suzhou-high.png
+Suzhou High School emblem from https://www.szzx1000.cn/skin/default/images/logo0713.png
+institutions/sensetime.png
+SenseTime symbol from https://www.sensetime.com/assets/logo-frame10.png

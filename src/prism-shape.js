@@ -13,8 +13,8 @@ export const prismFaces = [
   { id: 'projects', label: 'Work', color: '#b9a0fa', normal: new Vector3(-Math.sqrt(3)/2,.5,0), offset: radius/2, vertices: side(top,left) },
   { id: 'research', label: 'Research', color: '#91dce8', normal: new Vector3(Math.sqrt(3)/2,.5,0), offset: radius/2, vertices: side(right,top) },
   { id: 'recognition', label: 'Recognition', color: '#f6c574', normal: new Vector3(0,-1,0), offset: radius/2, vertices: side(left,right) },
-  { id: 'lab', label: 'Lab', color: '#c29cfa', normal: new Vector3(0,0,1), offset: halfDepth, vertices: [top,left,right].map(point=>atDepth(point,halfDepth)) },
-  { id: 'interests', label: 'Interests', color: '#99d2b2', normal: new Vector3(0,0,-1), offset: halfDepth, vertices: [top,right,left].map(point=>atDepth(point,-halfDepth)) },
+  { id: 'education', label: 'Education', color: '#c29cfa', normal: new Vector3(0,0,1), offset: halfDepth, vertices: [top,left,right].map(point=>atDepth(point,halfDepth)) },
+  { id: 'internship', label: 'Internship', color: '#99d2b2', normal: new Vector3(0,0,-1), offset: halfDepth, vertices: [top,right,left].map(point=>atDepth(point,-halfDepth)) },
 ].map(face=>({ ...face, center: face.normal.clone().multiplyScalar(face.offset) }));
 
 export function createPrismGeometry() {

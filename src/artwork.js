@@ -1,27 +1,29 @@
-// Abstract, code-native artwork reserved for future project screenshots.
-export function artwork(type) {
-  if (type === 'orbit') {
-    return `<svg viewBox="0 0 640 280" fill="none" aria-hidden="true">
-      <defs><radialGradient id="orb"><stop stop-color="#c7b5ff" stop-opacity=".45"/><stop offset="1" stop-color="#a58de2" stop-opacity=".05"/></radialGradient></defs>
-      <g stroke="#b19bdb" stroke-opacity=".48" stroke-width=".65">
-        <ellipse cx="320" cy="140" rx="233" ry="62" transform="rotate(-18 320 140)"/>
-        <ellipse cx="320" cy="140" rx="210" ry="82" transform="rotate(18 320 140)"/>
-        <ellipse cx="320" cy="140" rx="178" ry="110" transform="rotate(-40 320 140)"/>
-        <ellipse cx="320" cy="140" rx="247" ry="99" transform="rotate(5 320 140)" stroke-dasharray="2 6"/>
-        <circle cx="320" cy="140" r="30" fill="url(#orb)"/>
-        <ellipse cx="320" cy="140" rx="12" ry="30"/><ellipse cx="320" cy="140" rx="24" ry="30"/>
-        <ellipse cx="320" cy="140" rx="30" ry="10"/><ellipse cx="320" cy="140" rx="30" ry="22"/>
-        <circle cx="456" cy="60" r="11" fill="url(#orb)"/><circle cx="190" cy="151" r="7" fill="url(#orb)"/><circle cx="388" cy="205" r="9" fill="url(#orb)"/>
-      </g></svg>`;
+export function artwork(type, { detail = false } = {}) {
+  if (type === 'hashcat') {
+    const streams = Array.from({length: 19}, (_, i) => {
+      const y = 28 + i * 11;
+      const end = 126 + (i - 9) * 2.6;
+      return `<path d="M200 ${y} H320 C385 ${y} 400 ${end} 490 ${end}" stroke="${i % 3 ? '#b9a0fa' : '#91dce8'}" opacity="${.22 + (i % 4) * .12}"/><path d="M550 ${end} C580 ${end} 587 ${y} 635 ${y} H680" stroke="#91dce8" opacity="${.25 + (i % 3) * .15}"/><rect x="${270 + (i % 5) * 26}" y="${y - 1}" width="${i % 2 ? 4 : 7}" height="2" fill="#c5b0ff" opacity=".7"/>`;
+    }).join('');
+    return `<div class="hashcat-cover" aria-hidden="true"><svg viewBox="0 0 640 280" fill="none"><g stroke-width=".75">${streams}</g><g stroke="#91dce8"><rect x="488" y="94" width="66" height="66" fill="#131c2c"/><rect x="497" y="103" width="48" height="48" stroke-opacity=".3"/><path d="m508 126 9 9 17-20" stroke-width="2"/>${Array.from({length:7},(_,i)=>`<path d="M${494+i*9} 88v6m0 66v6M482 ${100+i*9}h6m66 0h6" stroke-opacity=".65"/>`).join('')}</g></svg><div class="hashcat-wordmark"><img src="${import.meta.env.BASE_URL}hashcat-icon.png" alt="" width="38" height="38"><span>hashcat</span></div><div class="cover-caption"><span>ADVANCED PASSWORD RECOVERY</span></div></div>`;
   }
-  const height = (x, z) => 25 * Math.sin(x * .018 + z * .04) + 22 * Math.cos(x * .028 - z * .03) + 36 * Math.exp(-((x - 330) ** 2) / 23000) * Math.sin(z * .037);
-  const point = (x, z) => `${(x * (0.72 + z / 1150) + (150 - z * .55)).toFixed(1)},${(75 + z * .68 - height(x, z)).toFixed(1)}`;
-  const paths = [];
-  for (let z = 0; z <= 260; z += 10) {
-    paths.push(`<polyline points="${Array.from({length: 65}, (_, i) => point(i * 10, z)).join(' ')}"/>`);
+  if (type === 'basketball') {
+    const description = detail ? 'role="img" aria-label="Top-down basketball court with three illustrative player trajectories"' : 'aria-hidden="true"';
+    return `<div class="court-cover" ${description}>
+      <div class="court-lines">
+        <div class="court-key"></div><div class="court-key"></div>
+        <div class="court-route court-route-cyan"></div><div class="court-route court-route-purple"></div><div class="court-route court-route-amber"></div>
+      </div>
+      <span class="court-legend">Illustrative player trajectories</span>
+    </div>`;
   }
-  for (let x = 0; x <= 640; x += 12) {
-    paths.push(`<polyline points="${Array.from({length: 27}, (_, i) => point(x, i * 10)).join(' ')}"/>`);
-  }
-  return `<svg viewBox="0 0 640 280" fill="none" aria-hidden="true"><g stroke="#75c2d4" stroke-opacity=".38" stroke-width=".6">${paths.join('')}</g></svg>`;
+  const description = detail ? 'role="img" aria-label="Production flow adapted from Figure 2. Parts become subassemblies, then finished goods. Disassembling finished goods recovers subassemblies for reuse."' : 'aria-hidden="true"';
+  return `<div class="production-cover" ${description}>
+    <div class="production-flow">
+      <span class="flow-part">Parts</span><span class="flow-arrow">→</span>
+      <span class="flow-part">Subassemblies</span><span class="flow-arrow">→</span>
+      <span class="flow-part">Finished goods</span>
+      <span class="flow-loop">Disassemble &amp; reuse</span>
+    </div>
+  </div>`;
 }
