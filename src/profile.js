@@ -3,9 +3,14 @@ const contestResults = 'https://www.mcm.edu.cn/upload_cn/node/733/4rFKQqyT96ee1e
 export const profile = {
   name: 'Jinren Gu',
   preferredName: 'Guster',
-  portrait: { src: '', alt: 'Portrait of Jinren Gu' },
-  intro: ['Introduce your field of work and the', 'questions you want to explore.'],
-  about: 'A space for your background, the fields you care about, and the way you approach your work.',
+  portrait: { src: 'portrait.webp', alt: 'Portrait of Jinren Gu' },
+  intro: 'I’m a Fudan undergraduate working on indoor drone navigation and exploring quantitative trading.',
+  about: [
+    'I study Electronic Information Science and Technology in Fudan’s Photon Program. My research interests are embodied AI and efficient computing.',
+    'I study how indoor drones use vision and language to follow directions. If a drone gets every turn right except the last one, how can we use reinforcement learning to reward the earlier decisions?',
+    'I like building useful tools and doing math for its own sake. Quantitative trading brings the two together for me. I’m especially curious about how to tell a real signal from a lucky streak.',
+    'I unwind with Minecraft, a trip to the gym, or a playlist of Western music, K-pop and Cantopop.',
+  ],
   links: { github: 'https://github.com/GusterNovar', scholar: '', email: 'jrgu23@m.fudan.edu.cn', resume: '' },
   news: [
     { month: '2026-12', title: 'EGM PropTrader · Third Place (Team)', text: 'My team placed third in the finals of the EGM simulated trading competition on December 11.', url: 'https://www.moneyweekly.com.cn/egm/index.aspx', label: 'Official competition details' },
@@ -28,6 +33,7 @@ export const profile = {
       program: 'Electronic Information Science and Technology · Photon Program',
       distinction: 'GPA 3.93 / 4.00 · Major rank 3 / 20',
       courses: ['Machine Learning', 'Algorithms and Data Structures', 'Computer Architecture', 'Probability and Statistics'],
+      nextStep: 'Direct entry to a PhD program at Fudan University (expected)',
       url: 'https://fit.fudan.edu.cn/Data/View/5805', label: 'Photon Program',
     },
     { school: 'Summer School at Oriel College, Oxford', icon: 'oriel.png', period: 'Aug 2025', program: 'AI: Algorithms & Foundations of Decision Making', distinction: 'Grade A+', summerSchool: true },
@@ -67,5 +73,5 @@ export const profile = {
     { month: '2024-12', title: '16th Chinese Mathematics Competition', distinction: 'First Prize, Shanghai Division, Non-Mathematics Category A', url: 'https://cdn.zizzs.com/1733966463851%E4%B8%8A%E6%B5%B7%E8%B5%9B%E5%8C%BA%E7%AC%AC%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.pdf', label: 'Shanghai Division results' },
     { month: '2024-11', title: '2024 China Undergraduate Mathematical Contest in Modeling', distinction: 'National Second Prize · Shanghai First Prize', project: 'production-decisions', url: contestResults, label: 'National competition results' },
   ],
-  interests: { music: 'To be added', sport: 'To be added' },
+  interests: { music: 'Western music, K-pop and Cantopop', game: 'Minecraft', sport: 'Working out at the gym' },
 };

@@ -43,7 +43,7 @@ document.querySelector('#app').innerHTML = `
     <section class="hero" aria-labelledby="profile-name">
       <div class="hero-copy">
         <div class="identity"><h1 id="profile-name">${escape(profile.name)}</h1><p class="preferred-name">Preferred English name <span>${escape(profile.preferredName)}</span></p></div>
-        <div class="hero-detail"><button class="portrait-button" data-about aria-label="About ${escape(profile.name)}">${portrait('hero-portrait')}</button><p class="intro">${profile.intro.map(escape).join(' ')}</p></div>
+        <div class="hero-detail"><button class="portrait-button" data-about aria-label="About ${escape(profile.name)}">${portrait('hero-portrait')}</button><p class="intro">${escape(profile.intro)}</p></div>
         <div class="hero-actions"><a class="primary-button" href="#projects">View work ${arrow}</a><button class="about-button text-button" data-about>About me</button></div>
       </div>
       <div class="prism-stage" role="group" aria-label="Interactive triangular optical prism">
@@ -76,6 +76,7 @@ document.querySelector('#app').innerHTML = `
         <article class="education-row">
           ${organizationName(e.school, e.icon)}<span class="entry-period">${escape(e.period)}</span>
           ${e.program ? `<p class="education-program">${e.summerSchool ? `<cite>${escape(e.program)}</cite>` : escape(e.program)}</p>` : ''}
+          ${e.nextStep ? `<p class="education-program">${escape(e.nextStep)}</p>` : ''}
           ${e.distinction ? `<p class="education-distinction">${escape(e.distinction)}</p>` : ''}
           ${e.courses ? `<p class="education-courses">Selected coursework · ${e.courses.map(escape).join(' · ')}</p>` : ''}
           ${e.url ? `<div class="education-link">${link(e.url, escape(e.label), 'entry-link purple-link')}</div>` : ''}
@@ -102,8 +103,11 @@ document.querySelector('#app').innerHTML = `
 
     <section id="research" class="editorial-section content-section" aria-labelledby="research-title" data-section="research">
       ${sectionTitle('04', 'RESEARCH', '<span id="research-title">Research &amp; Publications</span>')}
-      <div class="section-body">${profile.research.length ? profile.research.map((p,i)=>`
-        <article class="publication item-row"><span class="row-dot ${i?'cyan':'lavender'}" aria-hidden="true"></span><div class="row-copy"><h3>${escape(p.title)}</h3><p>${escape(p.summary)}</p><div class="metadata">${escape(p.authors)} <span>·</span> ${escape(p.venue)} <span>·</span> ${escape(p.year)}</div></div><div class="publication-links">${p.paper ? link(p.paper,'Paper','purple-link') : ''}${p.code ? link(p.code,'Code','cyan-link') : ''}</div></article>`).join('') : '<p class="research-empty">Publications will be listed here.</p>'}</div>
+      <div class="section-body">
+        ${profile.research.length ? '' : '<p class="research-empty">Publications will be listed here.</p>'}
+        ${profile.research.map((p,i)=>`
+        <article class="publication item-row"><span class="row-dot ${i?'cyan':'lavender'}" aria-hidden="true"></span><div class="row-copy"><h3>${escape(p.title)}</h3><p>${escape(p.summary)}</p><div class="metadata">${escape(p.authors)} <span>·</span> ${escape(p.venue)} <span>·</span> ${escape(p.year)}</div></div><div class="publication-links">${p.paper ? link(p.paper,'Paper','purple-link') : ''}${p.code ? link(p.code,'Code','cyan-link') : ''}</div></article>`).join('')}
+      </div>
     </section>
 
     <section id="recognition" class="editorial-section content-section" aria-labelledby="recognition-title" data-section="recognition">
@@ -129,9 +133,20 @@ document.querySelector('#app').innerHTML = `
       </div>
     </section>
 
-    <aside id="interests" class="interests content-section" data-section="interests" aria-labelledby="interests-title"><h2 id="interests-title">Interests</h2><p><span aria-hidden="true">♫</span>Listening to <span class="interest-value">— ${escape(profile.interests.music)}</span></p><p><span aria-hidden="true">◌</span>Staying active <span class="interest-value">— ${escape(profile.interests.sport)}</span></p></aside>
+    <aside id="interests" class="interests content-section" data-section="interests" aria-labelledby="interests-title">
+      <h2 id="interests-title">Outside research</h2>
+      <p><span aria-hidden="true">♫</span>${escape(profile.interests.music)}</p>
+      <p><span aria-hidden="true">◇</span>${escape(profile.interests.game)}</p>
+      <p><span aria-hidden="true">◌</span>${escape(profile.interests.sport)}</p>
+    </aside>
   </main>
-  <footer class="footer shell"><div><a class="brand" href="#">PRISM</a><span class="footer-thought"><span>Think</span> <span>Build</span> <span>Explore</span></span></div><div class="footer-links">${link(profile.links.github,'GitHub')}${link(profile.links.scholar,'Scholar')}${link(profile.links.email?`mailto:${profile.links.email}`:'','Email')}</div></footer>
+  <footer class="footer shell">
+    <div class="footer-identity">
+      <a class="brand" href="#">PRISM</a>
+      <span class="footer-thought">A look at who I am from a few angles.</span>
+    </div>
+    <div class="footer-links">${link(profile.links.github,'GitHub')}${link(profile.links.scholar,'Scholar')}${link(profile.links.email?`mailto:${profile.links.email}`:'','Email')}</div>
+  </footer>
   <dialog id="detail-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Close details">×</button><div class="dialog-content"></div></dialog>
 `;
 
@@ -177,7 +192,21 @@ dialog.addEventListener('click', event => {
   const target = dialog.querySelector(anchor.getAttribute('href'));
   if (target) { event.preventDefault(); target.scrollIntoView({ behavior: 'instant', block: 'start' }); }
 });
-document.querySelectorAll('[data-about]').forEach(button => button.addEventListener('click',()=>openDialog(`<div class="about-layout">${portrait('about-portrait')}<div><span class="section-index">ABOUT</span><h2 id="dialog-title">About ${escape(profile.name)}</h2><p class="preferred-name">Preferred English name <span>${escape(profile.preferredName)}</span></p><p>${escape(profile.about)}</p><div class="dialog-links">${link(profile.links.resume,'Resume')}${link(profile.links.github,'GitHub')}</div></div></div>`)));
+document.querySelectorAll('[data-about]').forEach(button => button.addEventListener('click', () => {
+  const [background, ...stories] = profile.about;
+  openDialog(`
+    <div class="about-layout">
+      ${portrait('about-portrait')}
+      <div>
+        <span class="section-index">ABOUT ME</span>
+        <h2 id="dialog-title">${escape(profile.name)}</h2>
+      </div>
+      <p>${escape(background)}</p>
+    </div>
+    ${stories.map(text => `<p>${escape(text)}</p>`).join('')}
+    <div class="dialog-links">${profile.links.resume ? link(profile.links.resume, 'Resume') : ''}${link(profile.links.github, 'GitHub')}</div>
+  `);
+}));
 document.querySelector('[data-contact]').addEventListener('click',()=>openDialog(`<span class="section-index">CONNECT</span><h2 id="dialog-title">Get in touch</h2><p>${escape(profile.links.email)}</p><div class="dialog-links">${link(profile.links.github,'GitHub')}${link(profile.links.scholar,'Scholar')}${link(profile.links.email?`mailto:${profile.links.email}`:'','Email')}</div>`));
 document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>{
   const p = profile.projects.find(project => project.id === button.dataset.project);
