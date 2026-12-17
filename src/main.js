@@ -22,6 +22,9 @@ for (const entry of profile.news) {
 const link = (url, label, cls = '') => url
   ? `<a class="${cls}" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${label} ${arrow}</a>`
   : `<button class="unfilled-link ${cls}" disabled title="Link not added yet">${label} ${arrow}</button>`;
+const repositoryLink = project => link(project.source,
+  project.githubStars ? `<span aria-hidden="true">★</span> ${escape(project.githubStars)} GitHub stars` : 'GitHub repository',
+  'project-repository');
 const sectionTitle = (number, en, title) => `<div class="section-heading"><span class="section-index">${number} / ${en}</span><h2>${title}</h2></div>`;
 const organizationName = (name, icon) => `<h3 class="organization-name">${icon
   ? `<img class="organization-icon" src="${import.meta.env.BASE_URL}institutions/${escape(icon)}" width="26" height="26" alt="">`
@@ -97,7 +100,7 @@ document.querySelector('#app').innerHTML = `
           <div class="project-heading"><h3><button class="text-button" data-project="${p.id}" aria-haspopup="dialog">${escape(p.title)} ${arrow}</button></h3></div>
           <p class="project-meta">${escape(p.role)}${p.period ? ` <span aria-hidden="true">·</span> ${escape(p.period)}` : ''}</p>
           <p>${escape(p.description)}${p.descriptionSecondary?`<span class="project-description-line">${escape(p.descriptionSecondary)}</span>`:''}</p>
-          ${p.status ? `<div class="project-proof"><span>${escape(p.status)}</span>${link(p.source, 'hashcat repository', 'project-repository')}</div>` : ''}
+          ${p.status ? `<div class="project-proof"><span>${escape(p.status)}</span>${repositoryLink(p)}</div>` : ''}
         </article>`).join('')}</div>
     </section>
 
@@ -211,7 +214,7 @@ document.querySelector('[data-contact]').addEventListener('click',()=>openDialog
 document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>{
   const p = profile.projects.find(project => project.id === button.dataset.project);
   if (p.id === 'hashcat') {
-    openDialog(`<h2 id="dialog-title">${escape(p.detailTitle)}</h2><p class="case-subtitle">Contributions to hashcat</p><div class="dialog-art project-art ${p.id}">${artwork(p.id)}</div>${hashcatCaseStudy({escape,link})}`, true);
+    openDialog(`<h2 id="dialog-title">${escape(p.detailTitle)}</h2><p class="case-subtitle project-proof"><span>Contributions to hashcat</span>${repositoryLink(p)}</p><div class="dialog-art project-art ${p.id}">${artwork(p.id)}</div>${hashcatCaseStudy({escape,link})}`, true);
     return;
   }
   openDialog(`
