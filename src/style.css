@@ -110,6 +110,13 @@ dialog{width:min(640px,calc(100% - 36px));padding:44px;background:#17181f;color:
 .project-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 12px; color: var(--purple); font-size: 12px; }
 .project-repository { color: var(--cyan); white-space: nowrap; }
 .project-repository:hover { text-decoration: underline; text-underline-offset: 4px; }
+.project-hashcat { position: relative; }
+.project-hashcat .project-repository {
+  position: absolute; top: clamp(8px, 1.1vw, 16px); right: clamp(8px, 1.1vw, 16px); z-index: 2;
+  padding: 6px 11px; border: 1px solid #f6c57466; border-radius: 6px;
+  background: #15141bef; color: var(--amber); font-size: clamp(12px, 1vw, 15px); font-weight: 600;
+}
+.project-hashcat .project-repository:hover { background: #30271e; border-color: var(--amber); }
 .project-art.hashcat .art-open { background: #191725ee; border: 1px solid #534766; }
 
 .project-art.basketball, .project-art.production-decisions { container-type: inline-size; border-radius: 7px; }

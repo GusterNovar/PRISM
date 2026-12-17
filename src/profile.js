@@ -49,7 +49,7 @@ export const profile = {
       description: "World's fastest and most advanced password recovery utility",
       descriptionSecondary: 'Open source password recovery accelerator across GPUs and CPUs',
       role: 'Open-source contributor', status: '2 PRs merged', source: 'https://github.com/hashcat/hashcat',
-      githubStars: '27.5k', // Rounded snapshot, December 2026.
+      githubStars: 27535, // Offline fallback from GitHub, December 2026.
     },
     {
       id: 'basketball', title: 'Multi-Camera Basketball Analytics', role: 'SenseTime · Algorithm Intern', period: 'Dec 2025 – Feb 2026',

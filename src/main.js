@@ -1,5 +1,6 @@
 import './style.css';
 import { profile } from './profile.js';
+import { formatStars, watchStars } from './github-stars.js';
 import { artwork } from './artwork.js';
 import { hashcatCaseStudy } from './hashcat-case-study.js';
 import { projectCaseStudy } from './project-case-studies.js';
@@ -22,8 +23,8 @@ for (const entry of profile.news) {
 const link = (url, label, cls = '') => url
   ? `<a class="${cls}" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${label} ${arrow}</a>`
   : `<button class="unfilled-link ${cls}" disabled title="Link not added yet">${label} ${arrow}</button>`;
-const repositoryLink = project => link(project.source,
-  project.githubStars ? `<span aria-hidden="true">★</span> ${escape(project.githubStars)} GitHub stars` : 'GitHub repository',
+const repositoryLink = (project, exact = false) => link(project.source,
+  project.githubStars ? `<span aria-hidden="true">★</span> <span data-stars="${exact ? 'exact' : 'short'}">${formatStars(project.githubStars, exact)}</span> stars on GitHub` : 'GitHub repository',
   'project-repository');
 const sectionTitle = (number, en, title) => `<div class="section-heading"><span class="section-index">${number} / ${en}</span><h2>${title}</h2></div>`;
 const organizationName = (name, icon) => `<h3 class="organization-name">${icon
@@ -153,6 +154,15 @@ document.querySelector('#app').innerHTML = `
   <dialog id="detail-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Close details">×</button><div class="dialog-content"></div></dialog>
 `;
 
+const hashcat = profile.projects.find(p => p.id === 'hashcat');
+if (hashcat) {
+  const stop = watchStars(hashcat.source, count => {
+    hashcat.githubStars = count;
+    document.querySelectorAll('[data-stars]').forEach(el => { el.textContent = formatStars(count, el.dataset.stars === 'exact'); });
+  });
+  if (import.meta.hot) import.meta.hot.dispose(stop);
+}
+
 const workRail = document.querySelector('#work-scroll');
 const previousWork = document.querySelector('[data-work-scroll="previous"]');
 const nextWork = document.querySelector('[data-work-scroll="next"]');
@@ -214,7 +224,7 @@ document.querySelector('[data-contact]').addEventListener('click',()=>openDialog
 document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>{
   const p = profile.projects.find(project => project.id === button.dataset.project);
   if (p.id === 'hashcat') {
-    openDialog(`<h2 id="dialog-title">${escape(p.detailTitle)}</h2><p class="case-subtitle project-proof"><span>Contributions to hashcat</span>${repositoryLink(p)}</p><div class="dialog-art project-art ${p.id}">${artwork(p.id)}</div>${hashcatCaseStudy({escape,link})}`, true);
+    openDialog(`<h2 id="dialog-title">${escape(p.detailTitle)}</h2><p class="case-subtitle project-proof"><span>Contributions to hashcat</span>${repositoryLink(p, true)}</p><div class="dialog-art project-art ${p.id}">${artwork(p.id)}</div>${hashcatCaseStudy({escape,link})}`, true);
     return;
   }
   openDialog(`
