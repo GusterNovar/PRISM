@@ -13,6 +13,7 @@ export const profile = {
   ],
   links: { github: 'https://github.com/GusterNovar', scholar: '', email: 'jrgu23@m.fudan.edu.cn', resume: '' },
   news: [
+    { month: '2026-12', title: 'Robotic Laser Alignment System · Lab Demonstration', text: 'I built a robotic system that measures how a laser beam drifts and adjusts its direction using camera feedback. In the final demo, it kept the spot displacement below 10 pixels in two consecutive checks over 200 mm.', project: 'laser-alignment', label: 'View project & demo' },
     { month: '2026-12', title: 'EGM PropTrader · Third Place (Team)', text: 'My team placed third in the finals of the EGM simulated trading competition on December 11.', url: 'https://www.moneyweekly.com.cn/egm/index.aspx', label: 'Official competition details' },
     { month: '2026-11', title: 'EGM PropTrader · Top 20 Finalist', text: 'I qualified for the finals as one of 20 individual competitors after the preliminary round of the EGM simulated trading competition.', url: 'https://www.cet.com.cn/cms/show-10678114.html', label: 'Read the preliminary round recap' },
     { month: '2026-10', title: 'hashcat Large-ZIP Streaming · Merged Upstream', text: 'A limitation in CRUX, my ZIP recovery tool, led me to build a streaming verification mode for large ZIP archives.', url: 'https://github.com/hashcat/hashcat/pull/5017', label: 'Read PR #5017' },
@@ -44,6 +45,11 @@ export const profile = {
     summary: 'Worked on multi-camera basketball analytics. My work focused on turning reconstructed player trajectories into movement reports through quality checks, filtering, and metric calculation. I also supported on-site testing and delivery.',
   },
   projects: [
+    {
+      id: 'laser-alignment', title: 'Robotic Laser Alignment System', role: 'Fudan University · Optoelectronics Lab', period: 'Dec 2026',
+      description: 'I built a robotic system that measures beam drift with a moving CCD camera and steers the laser with piezoelectric actuators.',
+      descriptionSecondary: 'My bisection algorithm uses visual feedback to decide which way to move and how far.',
+    },
     {
       id: 'hashcat', title: 'hashcat · PKZIP Streaming & Performance', detailTitle: 'PKZIP streaming & performance', period: 'Oct 2026',
       description: "World's fastest and most advanced password recovery utility",

@@ -1,4 +1,13 @@
 export function artwork(type, { detail = false } = {}) {
+  if (type === 'laser-alignment') {
+    if (!detail) return `<img src="${import.meta.env.BASE_URL}laser-alignment.webp" width="640" height="288" alt="">`;
+    return `<video controls playsinline preload="auto" width="360" height="320" aria-label="FR5 moving the CCD camera at six times normal speed" src="${import.meta.env.BASE_URL}laser-alignment.mp4"></video>
+      <figcaption>
+        <span class="section-index">LAB DEMO · 6× SPEED · SILENT</span>
+        <strong>Measuring the beam at two positions</strong>
+        The FR5 moves the CCD camera along the optical bench. Once the gripper clears the camera, my controller compares the two spot positions to decide how to adjust the beam.
+      </figcaption>`;
+  }
   if (type === 'hashcat') {
     const streams = Array.from({length: 19}, (_, i) => {
       const y = 28 + i * 11;

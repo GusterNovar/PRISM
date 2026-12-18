@@ -69,6 +69,7 @@ document.querySelector('#app').innerHTML = `
             <article class="news-item row-copy">
               <h3>${escape(n.title)}</h3>
               ${n.text ? `<p>${escape(n.text)}</p>` : ''}
+              ${n.project ? `<button type="button" class="text-button news-link purple-link" data-project="${escape(n.project)}" aria-haspopup="dialog">${escape(n.label)} ${arrow}</button>` : ''}
               ${n.url ? link(n.url, escape(n.label), 'news-link purple-link') : ''}
             </article>`).join('')}</div>
         </div>`).join('')}</div>
@@ -190,6 +191,7 @@ new ResizeObserver(updateWorkControls).observe(workRail);
 updateWorkControls();
 
 const dialog = document.querySelector('#detail-dialog');
+dialog.addEventListener('close', () => dialog.querySelector('video')?.pause());
 function openDialog(html, wide = false) {
   dialog.classList.toggle('case-dialog', wide);
   document.querySelector('.dialog-content').innerHTML = html;

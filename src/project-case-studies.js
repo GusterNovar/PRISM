@@ -6,6 +6,75 @@ const caseSections = [
   { id: 'results', label: 'Results' },
 ];
 
+function laserAlignmentCase() {
+  return [
+    {
+      label: 'System',
+      heading: 'How the robot decides when to adjust the beam',
+      body: `<p>A beam can hit the center of a camera and still point in the wrong direction. I programmed a six-axis FAIRINO FR5 to position the laser source and move a CCD camera between two points along the beam. I connected the arm, gripper, camera and two piezoelectric actuators in a feedback loop.</p>
+        <ol class="case-method-list laser-checks">
+          <li><strong>Is the reading reliable?</strong> Once the gripper releases the camera and withdraws, my software locates the spot in two batches of 14 frames. If the two estimates differ by more than 2 pixels, the controller stops before sending a correction.</li>
+          <li><strong>Will the spot stay in view?</strong> Before moving an actuator, the controller predicts where the spot will land at both camera positions. If it would drift too far sideways, the robot shifts both measurement positions laterally and measures again. If the spot disappears, the controller can search a limited range of actuator settings to find it.</li>
+          <li><strong>Adjust or verify?</strong> The controller compares the near and far coordinates to choose which axis to correct. Once the error falls within tolerance on the long baseline, it holds the actuator settings and sends the robot back for an independent check.</li>
+        </ol>
+        <div class="model-equation laser-delta"><span>Δx = x<sub>far</sub> − x<sub>near</sub></span><span>Δy = y<sub>far</sub> − y<sub>near</sub></span></div>`,
+    },
+    {
+      label: 'Bisection',
+      heading: 'How my bisection algorithm adapts the step size',
+      body: `<p>Small adjustments can disappear in camera noise. A large one can overshoot the target. I designed the controller to use the motion it actually observes to choose the next step.</p>
+        <ol class="case-method-list laser-checks">
+          <li><strong>Find a useful scale.</strong> In one bench test, a single step produced a horizontal reading of 0.009 px against 0.48 px of frame variation. With the camera fixed, my search doubles the probe size (1, 2, 4, 8, …) until the shift is clear or the spot approaches the edge of the sensor.</li>
+          <li><strong>Return by sight.</strong> A 1,024-step probe moved the spot 89.26 px horizontally. Reversing all 1,024 steps still left a 3.86 px offset. The controller uses the camera to guide the spot back, then halves the step whenever it crosses the target or comes within one move of it.</li>
+          <li><strong>Use the previous readings.</strong> During two-position alignment, the controller starts with a calibrated estimate and can refine it from the measured response. When the error changes sign, it finds the closest pair of settings on opposite sides of zero and tests their midpoint.</li>
+        </ol>
+        <p class="case-outcome">In one bench test, Δx went from −24.03 to +61.60 px. The controller reversed direction and moved halfway back. The next reading was still positive at +47.27 px, so it kept the same direction and halved the move again.</p>
+        <figure class="laser-trace">
+          <figcaption class="benchmark-heading">Actuator steps per move · example from the controller simulation</figcaption>
+          <svg viewBox="0 0 340 144" role="img" aria-label="Simulated move sizes. Probe from 1 to 128 by doubling. Return with 128, 64, 32 and 16. Approach with four moves of 128 and one of 64.">
+            <g fill="none" stroke="currentColor" opacity=".3" stroke-dasharray="2 3">
+              <path d="M34 36H330M34 48H330M34 72H330M34 96H330M34 120H330"/>
+              <path d="M172 24V129M244 24V129"/>
+            </g>
+            <g font-size="12" fill="currentColor" text-anchor="end">
+              <text x="28" y="40">128</text><text x="28" y="52">64</text><text x="28" y="76">16</text>
+              <text x="28" y="100">4</text><text x="28" y="124">1</text>
+            </g>
+            ${[
+              ['Probe', 'var(--purple)', 37, [1, 2, 4, 8, 16, 32, 64, 128]],
+              ['Return', 'var(--cyan)', 181, [128, 64, 32, 16]],
+              ['Approach', 'var(--amber)', 253, [128, 128, 128, 128, 64]],
+            ].map(([label, color, start, steps]) => {
+              const points = steps.map((size, i) => [start + i * 18, 120 - 12 * Math.log2(size)]);
+              return `<g fill="${color}">
+                <text x="${start + 9 * (steps.length - 1)}" y="15" font-size="13" text-anchor="middle">${label}</text>
+                <polyline points="${points.join(' ')}" fill="none" stroke="${color}" stroke-width="2"/>
+                ${points.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}
+              </g>`;
+            }).join('')}
+          </svg>
+        </figure>`,
+    },
+    {
+      heading: 'Verified on physical hardware',
+      body: `<p>On December 17, 2026, I tested the complete system. After coarse alignment, the spot shifted just 3.03 px over 50 mm. When I extended the baseline to 200 mm, the discrepancy grew to 37.99 px. The longer baseline revealed how much alignment work remained.</p>
+        <p class="case-outcome">The first correction at 200 mm brought the discrepancy down to 4.56 px. I repeated the camera transfer without changing the actuator settings and measured 8.69 px. Both readings passed the 10 px limit, but the difference shows why I required a second check.</p>
+        <table class="benchmark-table laser-results" aria-label="Final hardware verification">
+          <tbody>
+            <tr><th scope="row">Coarse alignment baseline</th><td>50 mm</td></tr>
+            <tr><th scope="row">Fine alignment baseline</th><td>200 mm</td></tr>
+            <tr><th scope="row">Initial fine-stage discrepancy</th><td>37.99 px</td></tr>
+            <tr><th scope="row">First verification</th><td class="gain">4.56 px</td></tr>
+            <tr><th scope="row">Second verification</th><td class="gain">8.69 px</td></tr>
+            <tr><th scope="row">Acceptance threshold</th><td>≤ 10 px</td></tr>
+            <tr class="benchmark-featured"><th scope="row">Final status</th><td class="gain">Passed</td></tr>
+          </tbody>
+        </table>
+        <p class="benchmark-note">Discrepancy is the distance between spot coordinates, √(Δx² + Δy²). In this final run, the first correction estimated from the calibrated response met the fine-stage threshold. No further bisection steps were needed.</p>`,
+    },
+  ];
+}
+
 function basketballCase() {
   return [
     {
@@ -135,15 +204,16 @@ function productionCase() {
   ];
 }
 
-const caseContent = { basketball: basketballCase, 'production-decisions': productionCase };
+const caseContent = { 'laser-alignment': laserAlignmentCase, basketball: basketballCase, 'production-decisions': productionCase };
 
 export function projectCaseStudy(project, { escape, link }) {
   const content = caseContent[project.id]();
+  const sections = caseSections.map(({ id, label }, i) => ({ id, label: content[i].label ?? label }));
   return `<article class="case-study">
     <p class="case-deck">${escape(project.description)}</p>
     ${project.team ? `<p class="case-team"><strong>Team</strong> ${escape(project.team)}</p>` : ''}
-    <nav class="case-nav" aria-label="Case study sections">${caseSections.map((section, i) => `<a href="#case-${section.id}">0${i + 1} ${section.label}</a>`).join('')}</nav>
-    ${caseSections.map(({ id, label }, i) => `<section class="case-section" id="case-${id}">
+    <nav class="case-nav" aria-label="Case study sections">${sections.map((section, i) => `<a href="#case-${section.id}">0${i + 1} ${section.label}</a>`).join('')}</nav>
+    ${sections.map(({ id, label }, i) => `<section class="case-section" id="case-${id}">
       <span class="section-index">0${i + 1} / ${label.toUpperCase()}</span>
       <h3>${content[i].heading}</h3>
       ${content[i].body}
