@@ -4,9 +4,8 @@ export const profile = {
   name: 'Jinren Gu',
   preferredName: 'Guster',
   portrait: { src: 'portrait.webp', alt: 'Portrait of Jinren Gu' },
-  intro: 'I’m a Fudan undergraduate working on indoor drone navigation and exploring quantitative trading.',
+  intro: 'I study Electronic Information Science and Technology in Fudan’s Photon Program. My research interests include embodied AI, mathematical modeling, and algorithm design.',
   about: [
-    'I study Electronic Information Science and Technology in Fudan’s Photon Program. My research interests are embodied AI and efficient computing.',
     'I study how indoor drones use vision and language to follow directions. If a drone gets every turn right except the last one, how can we use reinforcement learning to reward the earlier decisions?',
     'I like building useful tools and doing math for its own sake. Quantitative trading brings the two together for me. I’m especially curious about how to tell a real signal from a lucky streak.',
     'I unwind with Minecraft, a trip to the gym, or a playlist of Western music, K-pop and Cantopop.',

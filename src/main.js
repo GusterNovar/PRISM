@@ -35,6 +35,13 @@ const portrait = (cls) => `<span class="portrait ${cls}">${profile.portrait.src
   : '<span class="portrait-placeholder"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="23" r="10"/><path d="M13 55v-5a19 19 0 0 1 38 0v5"/></svg><span>Portrait</span></span>'}</span>`;
 document.title = `${profile.name} — PRISM`;
 
+// Keep links from older résumés usable without carrying the old build ID forward.
+const pageUrl = new URL(location.href);
+if (pageUrl.searchParams.has('v')) {
+  pageUrl.searchParams.delete('v');
+  history.replaceState(history.state, '', pageUrl);
+}
+
 document.querySelector('#app').innerHTML = `
   <header class="header shell">
     <a class="brand" href="#" aria-label="PRISM home">${brand}</a>
@@ -208,7 +215,6 @@ dialog.addEventListener('click', event => {
   if (target) { event.preventDefault(); target.scrollIntoView({ behavior: 'instant', block: 'start' }); }
 });
 document.querySelectorAll('[data-about]').forEach(button => button.addEventListener('click', () => {
-  const [background, ...stories] = profile.about;
   openDialog(`
     <div class="about-layout">
       ${portrait('about-portrait')}
@@ -216,9 +222,9 @@ document.querySelectorAll('[data-about]').forEach(button => button.addEventListe
         <span class="section-index">ABOUT ME</span>
         <h2 id="dialog-title">${escape(profile.name)}</h2>
       </div>
-      <p>${escape(background)}</p>
+      <p>${escape(profile.intro)}</p>
     </div>
-    ${stories.map(text => `<p>${escape(text)}</p>`).join('')}
+    ${profile.about.map(text => `<p>${escape(text)}</p>`).join('')}
     <div class="dialog-links">${profile.links.resume ? link(profile.links.resume, 'Resume') : ''}${link(profile.links.github, 'GitHub')}</div>
   `);
 }));
